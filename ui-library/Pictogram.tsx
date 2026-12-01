@@ -1,3 +1,5 @@
+import type { JSX } from "react";
+
 type PictogramProps = {
   name: string;
   size?: number;
