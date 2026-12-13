@@ -21,9 +21,9 @@ import femaleWhiteBrownHair0002 from "@/public/avatars/female-white-brown-hair-0
 import femaleWhiteRedHair007 from "@/public/avatars/female-white-red-hair-007.png";
 import femaleWhiteRedHair002 from "@/public/avatars/female-white-red-hair-002.png";
 
-import * as L from "leaflet";
+import L from "leaflet";
 import { OpenStreetMapProvider } from "leaflet-geosearch";
-import "leaflet.markercluster";
+import { MarkerClusterGroup } from "leaflet.markercluster";
 
 const recruiters = [
   {
@@ -310,7 +310,7 @@ export default function Map() {
       dragging: true,
     });
 
-    var markers = L.markerClusterGroup({
+    var markers = new MarkerClusterGroup({
       chunkedLoading: true,
     });
 
@@ -350,6 +350,10 @@ export default function Map() {
     });
 
     map.addLayer(markers);
+
+    return () => {
+      map.remove();
+    };
   }, []);
 
   return <div id="map" className="w-full h-[70vh]"></div>;
